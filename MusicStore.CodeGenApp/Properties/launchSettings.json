@@ -1,0 +1,8 @@
+﻿{
+  "profiles": {
+    "MusicStore.CodeGenApp": {
+      "commandName": "Project",
+      "commandLineArgs": ""
+    }
+  }
+}
