@@ -1,0 +1,34 @@
+<div class="modal-header">
+    <h5 class="modal-title">
+        {{'ARTIST.TITLE' | translate}}
+    </h5>
+    <button type="button" class="btn-close" (click)="dismiss()" aria-label="Close"></button>
+</div>
+
+<div class="modal-body">
+    <form #genreForm="ngForm" (ngSubmit)="submitForm()">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="name" class="form-label">
+                    {{'ARTIST.NAME'|translate}}
+                </label>
+                <input type="text" class="form-control" id="name" name="name" [(ngModel)]="dataItem.name" required
+                    [disabled]="saveData" />
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="cancelForm()" [disabled]="saveData">
+        <i class="bi bi-x-circle me-1"></i>
+        {{'CANCEL' |translate}}
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="submitForm()"
+        [disabled]="saveData || !genreForm.form.valid">
+        <span *ngIf="saveData" class="spinner-border spinner-border-sm me-2"></span>
+        <i *ngIf="!saveData" class="bi bi-check-circle me-1"></i>
+        {{ 'SAVE' |translate}}
+    </button>
+
+</div>

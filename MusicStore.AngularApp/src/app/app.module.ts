@@ -15,52 +15,56 @@ import { LoginComponent } from './pages/auth/login/login.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { HttpTokenInterceptor } from './interceptor/http-token-interceptor';
 import { HttpErrorInterceptor } from './interceptor/http-error-interceptor';
+import { GenreAddComponent } from './components/entities/data/genre-add/genre-add.component';
+import { ArtistAddComponentComponent } from './components/entities/data/artist-add-component/artist-add-component.component';
+import { ArtistStatisticsComponent } from './pages/artist-statistics/artist-statistics.component';
+import { AlbumStatisticsComponent } from './pages/album-statistics/album-statistics.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    LoginComponent,
-    DashboardComponent,
-  ],
+  declarations: [AppComponent, LoginComponent, DashboardComponent],
   imports: [
     BrowserModule,
+    ArtistAddComponentComponent,
+    ArtistStatisticsComponent,
     AppRoutingModule,
     NgbModule,
     FormsModule,
     CommonModule,
+    AlbumStatisticsComponent,
+    GenreAddComponent,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
         useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
-    })
+        deps: [HttpClient],
+      },
+    }),
   ],
   providers: [
     provideHttpClient(withInterceptorsFromDi()),
     {
       provide: HTTP_INTERCEPTORS,
       useClass: HttpTokenInterceptor,
-      multi: true
+      multi: true,
     },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: HttpErrorInterceptor,
-      multi: true
+      multi: true,
     },
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule  {
+export class AppModule {
   constructor(translate: TranslateService) {
-    translate.setDefaultLang('de');
+    translate.setDefaultLang("de");
     // Nur setzen wenn noch keine Sprache aktiv ist
     if (!translate.currentLang) {
-      translate.use('de');
+      translate.use("de");
     }
   }
 }

@@ -1,4 +1,10 @@
-﻿/* Global Body Background */
+﻿:root{
+  --primary: rgb(49, 66, 162);
+  --secondary: rgb(108, 126, 203);
+  --tertiary: rgb(175, 181, 205);
+}
+
+/* Global Body Background */
 body {
     background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
     min-height: 100vh;

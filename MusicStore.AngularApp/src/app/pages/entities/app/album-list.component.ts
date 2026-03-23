@@ -17,6 +17,9 @@ import { AlbumEditComponent }from '@app/components/entities/app/album-edit.compo
   styleUrl: './album-list.component.css'
 })
 export class AlbumListComponent extends AlbumBaseListComponent {
+
+  public filter = "";
+
   constructor()
   {
     super();
@@ -37,5 +40,15 @@ export class AlbumListComponent extends AlbumBaseListComponent {
   }
   override getEditComponent() {
     return AlbumEditComponent;
+  }
+
+  public get filteredItems(): IAlbum[]{
+    const term = this.filter.trim().toLowerCase();
+    if (!term) {
+      return this.dataItems.sort((a,b)=>(a.title??"").localeCompare(b.title??""))
+    }
+    return this.dataItems.filter((item) =>
+      item.title.toLowerCase().includes(term))
+    .sort((a,b)=>(a.title).localeCompare(b.title))
   }
 }

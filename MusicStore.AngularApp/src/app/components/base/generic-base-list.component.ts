@@ -231,7 +231,7 @@ export abstract class GenericBaseListComponent<T extends IModel> implements OnIn
    * Opens a modal for adding a new item.
   */
   public addCommand() {
-    const modalRef = this.modal.open(this.getEditComponent(), {
+    const modalRef = this.modal.open(this.getAddComponent(), {
       size: 'lg',
       centered: true
     });
@@ -349,9 +349,17 @@ export abstract class GenericBaseListComponent<T extends IModel> implements OnIn
   }
 
   /**
+   * Gets the component used for adding new items.
+   * Defaults to getEditComponent(). Override to use a separate add component.
+   */
+  protected getAddComponent(): any {
+    return this.getEditComponent();
+  }
+
+  /**
    * Gets a new instance of the item type T.
    * This method is used to create a template for new items.
-   * 
+   *
    * @returns A new instance of the item type T.
    */
   protected getTemplate(): Observable<any> {

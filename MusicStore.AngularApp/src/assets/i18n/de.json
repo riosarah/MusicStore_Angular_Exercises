@@ -1,4 +1,21 @@
 {
+  "GENRE-LIST-PLURAL": "Genres",
+  "GENRE-LIST-SINGULAR": "Genre",
+  "BACK": "Zurück",
+  "UPDATE": "Aktualisieren",
+  "DELETE": "Löschen",
+  "SAVE": "Speichern",
+  "GENRE": {
+    "TITLE": "Genres",
+    "CREATE_BUTTON": "Neues Genre erstellen",
+    "SEARCH_PLACEHOLDER": "Nach Genres suchen...",
+    "ID": "ID",
+    "NAME": "Name",
+    "DESCRIPTION": "Beschreibung",
+    "ACTIONS": "Aktionen",
+    "UPDATE": "Genre aktualisieren",
+    "ALBUMCOUNT": "Anzahl Alben"
+  },
   "APP": {
     "TITLE": "SETemplate",
     "BRAND": "SETemplate"
@@ -103,7 +120,21 @@
     },
     "CARDS": {
       "DASHBOARD_TITLE": "Dashboard",
-      "DASHBOARD_TEXT": "Übersicht"
+      "DASHBOARD_TEXT": "Übersicht",
+      "GENRES_TITLE": "Genres",
+      "GENRES_TEXT": "Verwalte Genres",
+      "GENRE_LIST":"Genre-Liste",
+      "GENRE_LIST_TEXT":"Alle Genres anzeigen",
+      "ARTIST_LIST":"Künstler-Liste",
+      "ARTIST_LIST_TEXT":"Alle Künstler anzeigen",
+      "ALBUM_LIST":"Album-Liste",
+      "ALBUM_LIST_TEXT":"Alle Alben anzeigen",
+      "TRACK_LIST":"Titel-Liste",
+      "TRACK_LIST_TEXT":"Alle Titel anzeigen",
+      "ARTIST_STATISTICS":"Künstler-Statistiken",
+      "ARTIST_STATISTICS_TEXT":"Statistiken zu Künstlern anzeigen",
+      "ALBUM_STATISTICS":"Album Statistiken",
+      "ALBUM_STATISTICS_TEXT":"Statistiken zu Alben anzeigen"
     }
   },
   "MESSAGE_BOX": {
@@ -141,5 +172,52 @@
     "DARK": "Dunkel",
     "SWITCH_TO_LIGHT": "Zu hellem Design wechseln",
     "SWITCH_TO_DARK": "Zu dunklem Design wechseln"
-  }
+  },
+  "ARTIST": {
+    "TITLE": "Künstler",
+    "NAME": "Name",
+    "GENRE": "Genre",
+    "ALBUMCOUNT": "Anzahl Alben",
+    "CREATE_BUTTON": "Neuen Künstler erstellen",
+    "SEARCH_PLACEHOLDER": "Nach Künstlern suchen...",
+    "ACTIONS": "Aktionen",
+    "UPDATE": "Künstler aktualisieren"
+   },
+   "TRACK": {
+    "TRACK-LIST-PLURAL": "Titel",
+    "TRACK-LIST-SINGULAR": "Titel",
+    "TITLE": "Titel",
+    "COMPOSER": "Komponist",
+    "MILLISECONDS": "Dauer",
+    "ALBUM": "Album",
+    "BYTES": "Größe (Bytes)",
+    "UNIT_PRICE": "Preis",
+    "CREATE_BUTTON": "Neuen Titel erstellen",
+    "SEARCH_PLACEHOLDER": "Nach Titeln suchen...",
+    "ACTIONS": "Aktionen",
+    "UPDATE": "Titel aktualisieren"
+   },
+   "ALBUM": {
+    "ALBUM-LIST-PLURAL": "Alben",
+    "ALBUM-LIST-SINGULAR": "Album",
+    "TITLE": "Album",
+    "NAME": "Name",
+    "RELEASE_DATE": "Veröffentlichungsdatum",
+    "ARTIST": "Künstler",
+    "CREATE_BUTTON": "Neues Album erstellen",
+    "SEARCH_PLACEHOLDER": "Nach Alben suchen...",
+    "ACTIONS": "Aktionen",
+    "UPDATE": "Album aktualisieren",
+    "STATISTICS" : "Albums Statistik"
+   },
+   "ARTIST-STATISTICS": {
+    "TITLE": "Künstler-Statistiken",
+    "ALBUM_COUNT": "Anzahl Alben",
+    "GENRE_DISTRIBUTION": "Genre-Verteilung",
+    "TOP_ARTISTS": "Top-Künstler",
+    "SEARCH_PLACEHOLDER": "Nach Künstlern suchen..."
+   },
+   "TOTAL_PRIZE":"Gesamtpreis",
+   "TOTAL_TIME":"Gesamtzeit",
+   "TOTAL_TRACKS":"Anzahl Tracks"
 }
