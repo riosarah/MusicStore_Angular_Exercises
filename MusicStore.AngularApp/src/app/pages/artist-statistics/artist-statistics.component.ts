@@ -16,8 +16,7 @@ export class ArtistStatisticsComponent implements OnInit {
   public dataItems: IArtistStatistics[] = [];
   public filter = "";
 
-
-  constructor(private artistService: ArtistService) { }
+  constructor(private artistService: ArtistService) {}
 
   public ngOnInit(): void {
     this.loadStatistics();
@@ -28,15 +27,27 @@ export class ArtistStatisticsComponent implements OnInit {
     if (!term) {
       return this.dataItems;
     }
-    return this.dataItems.filter(item => item.artistName.toLowerCase().includes(term))
+    return this.dataItems.filter((item) =>
+      item.artistName.toLowerCase().includes(term),
+    );
   }
 
   public loadStatistics(): void {
     this.artistService.getStatistics().subscribe({
       next: (data) => {
         this.dataItems = data;
-      }
+      },
     });
+  }
 
+  public convertMsToRealTime(ms: number): string {
+    var hours = Math.floor(ms / (1000 * 60 * 60));
+    var minutes = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((ms % (1000 * 60)) / 1000);
+    if (hours > 0) {
+      return hours + "h " + minutes + "m " + seconds + "s";
+    } else if (minutes > 0) {
+      return minutes + "m " + seconds + "s";
+    } else return seconds + "s";
   }
 }

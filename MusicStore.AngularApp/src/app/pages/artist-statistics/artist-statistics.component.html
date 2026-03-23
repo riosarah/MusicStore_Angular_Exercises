@@ -30,7 +30,7 @@
                 <div class="card-body">
                     <p class="mb-2"><strong>Albums:</strong> {{ entity.albumCount }}</p>
                     <p class="mb-2"><strong>Tracks:</strong> {{ entity.trackCount }}</p>
-                    <p class="mb-2"><strong>Dauer:</strong> {{ entity.totalTimeInMs | date:'mm:ss' }}</p>
+                    <p class="mb-2"><strong>Dauer:</strong> {{ convertMsToRealTime(entity.totalTimeInMs) }}</p>
                     <p class="mb-0"><strong>Preis gesamt:</strong> {{ entity.totalPrice | number:'1.2-2' }}</p>
                 </div>
             </div>
