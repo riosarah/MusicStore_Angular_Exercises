@@ -121,6 +121,7 @@ namespace MusicStore.ConApp.Apps
                         Title = t[1],
                         AlbumId = album?.Id ?? 0,
                         GenreId = genre?.Id ?? 0,
+                        ArtistId = album?.ArtistId ?? 0,
                         Composer = t[4],
                         Milliseconds = int.Parse(t[5]),
                         Bytes = int.Parse(t[6]),
