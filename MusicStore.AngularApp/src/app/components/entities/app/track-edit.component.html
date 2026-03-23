@@ -1,1 +1,140 @@
-﻿<p>Edit item works!</p>
+﻿<div class="modal-header">
+  <h5 class="modal-title">Track Edit</h5>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    (click)="activeModal.dismiss()"
+  ></button>
+</div>
+
+<div class="modal-body">
+  <form #trackForm="ngForm" (ngSubmit)="submitForm()">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="title" class="form-label">{{
+          "TRACK.TITLE" | translate
+        }}</label>
+        <input
+          type="text"
+          class="form-control"
+          id="title"
+          name="title"
+          [(ngModel)]="dataItem.title"
+          required
+          [disabled]="saveData"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <label for="composer" class="form-label">{{
+          "TRACK.COMPOSER" | translate
+        }}</label>
+        <input
+          type="text"
+          class="form-control"
+          id="composer"
+          name="composer"
+          [(ngModel)]="dataItem.composer"
+          [disabled]="saveData"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <label for="milliseconds" class="form-label">{{
+          "TRACK.MILLISECONDS" | translate
+        }}</label>
+        <input
+          type="number"
+          class="form-control"
+          id="milliseconds"
+          name="milliseconds"
+          [(ngModel)]="dataItem.milliseconds"
+          required
+          [disabled]="saveData"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <label for="bytes" class="form-label">{{
+          "TRACK.BYTES" | translate
+        }}</label>
+        <input
+          type="number"
+          class="form-control"
+          id="bytes"
+          name="bytes"
+          [(ngModel)]="dataItem.bytes"
+          required
+          [disabled]="saveData"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <label for="unitPrice" class="form-label">{{
+          "TRACK.UNIT_PRICE" | translate
+        }}</label>
+        <input
+          type="number"
+          step="0.01"
+          class="form-control"
+          id="unitPrice"
+          name="unitPrice"
+          [(ngModel)]="dataItem.unitPrice"
+          required
+          [disabled]="saveData"
+        />
+      </div>
+
+      <div class="col-md-3">
+        <label for="albumId" class="form-label">{{
+          "TRACK.ALBUM" | translate
+        }}</label>
+        <input
+          type="number"
+          class="form-control"
+          id="albumId"
+          name="albumId"
+          [(ngModel)]="dataItem.albumId"
+          required
+          [disabled]="saveData"
+        />
+      </div>
+
+      <div class="col-md-3">
+        <label for="genreId" class="form-label">Genre</label>
+        <input
+          type="number"
+          class="form-control"
+          id="genreId"
+          name="genreId"
+          [(ngModel)]="dataItem.genreId"
+          required
+          [disabled]="saveData"
+        />
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-secondary"
+    (click)="cancelForm()"
+    [disabled]="saveData"
+  >
+    <i class="bi bi-x-circle me-1"></i>
+    {{ "CANCEL" | translate }}
+  </button>
+  <button
+    type="button"
+    class="btn btn-secondary"
+    (click)="submitForm()"
+    [disabled]="saveData"
+  >
+    <span *ngIf="saveData" class="spinner-border spinner-border-sm me-2"></span>
+    <i *ngIf="!saveData" class="bi bi-check-circle me-1"></i>
+    {{ "SAVE" | translate }}
+  </button>
+</div>
