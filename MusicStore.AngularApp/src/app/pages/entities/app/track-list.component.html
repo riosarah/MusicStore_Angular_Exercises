@@ -1,72 +1,93 @@
 ﻿<div class="genre_container">
-    <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-secondary text-white shadow-sm rounded">
-        <h3 class="mb-0 flex-grow-1">
-            {{ 'TRACK.TRACK-LIST-PLURAL' | translate }}
-        </h3>
-        <a routerLink="/dashboard" class="btn btn-outline-light" title="{{ 'BACK' | translate }}"
-            data-bs-toggle="tooltip" data-bs-placement="top">
-            <i class="bi bi-arrow-left-circle"></i>
-        </a>
-        <button *ngIf="canAdd" class="btn btn-outline-primary" (click)="addCommand()" [title]="'ADD' | translate">
-            <i class="bi bi-plus-circle"></i>
-        </button>
-    </div>
+  <div
+    class="d-flex justify-content-between align-items-center mb-4 p-3 bg-secondary text-white shadow-sm rounded"
+  >
+    <h3 class="mb-0 flex-grow-1">
+      {{ "TRACK.TRACK-LIST-PLURAL" | translate }}
+    </h3>
+    <a
+      routerLink="/dashboard"
+      class="btn btn-outline-light"
+      title="{{ 'BACK' | translate }}"
+      data-bs-toggle="tooltip"
+      data-bs-placement="top"
+    >
+      <i class="bi bi-arrow-left-circle"></i>
+    </a>
+    <button
+      *ngIf="canAdd"
+      class="btn btn-outline-primary"
+      (click)="addCommand()"
+      [title]="'ADD' | translate"
+    >
+      <i class="bi bi-plus-circle"></i>
+    </button>
+  </div>
 
-    <!--Track-list -->
-    <input type="text" class="form-control mb-3" placeholder="Track suchen..."
-    [value] ="filter" (input)="filter=$any($event.target).value"/>
+  <!--Track-list -->
+  <input
+    type="text"
+    class="form-control mb-3"
+    placeholder="Track suchen..."
+    [value]="filter"
+    (input)="filter = $any($event.target).value"
+  />
 
-
-    <!-- TrackList - Card View -->
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-        <div class="col" *ngFor="let entity of filteredItems">
-            <div class="card h-100 shadow-sm hover-card">
-                <div
-                    class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center">
-                    <div>
-                        <i class="bi bi-person-fill me-2"></i>
-                        <strong>{{ entity.title }}</strong>
-                    </div>
-
-                </div>
-            
-
-                <div class="card-body">
-
-                    <!-- Department & Position -->
-                    <div class="mb-3" *ngIf="entity.title ">
-
-                        <p class="mb-1 small" *ngIf="entity.title">
-                            <i class="bi bi-building-fill text-success me-2"></i><br>
-                            <strong>{{ 'TRACK.TITLE' | translate }}:</strong> {{ entity.title }}<br>
-                            <strong>{{ 'TRACK.COMPOSER' | translate }}:</strong> {{ entity.composer }}<br>
-                            <strong>{{ 'TRACK.MILLISECONDS' | translate }}:</strong> {{ entity.milliseconds | date:'mm:ss' }}<br>
-                            <!-- <strong>{{ 'TRACK.ALBUM' | translate }}:</strong> {{ entity.album?.title }}<br> -->
-                            <strong>{{ 'TRACK.BYTES' | translate }}:</strong> {{ entity.bytes }}<br>
-                            <strong>{{ 'TRACK.UNIT_PRICE' | translate }}:</strong> {{ entity.unitPrice | currency }}
-
-                        </p>
-
-                    </div>
-
-
-                    <!-- Action Buttons -->
-                    <div class="btn-group btn-group-sm" role="group">
-                        <button *ngIf="canEdit" class="btn btn-outline-primary" (click)="editCommand(entity)"
-                            [title]="'UPDATE' | translate">
-                            <i class="bi bi-pencil"></i>
-                        </button>
-                        <button *ngIf="canDelete" class="btn btn-outline-danger" (click)="deleteCommand(entity)"
-                            [title]="'DELETE' | translate">
-                            <i class="bi bi-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
+  <!-- TrackList - Card View -->
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div class="col" *ngFor="let entity of filteredItems">
+      <div class="card h-100 shadow-sm hover-card">
+        <div
+          class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center"
+        >
+          <div>
+            <i class="bi bi-person-fill me-2"></i>
+            <strong>{{ entity.title }}</strong>
+          </div>
         </div>
+
+        <div class="card-body">
+          <!-- Department & Position -->
+          <div class="mb-3" *ngIf="entity.title">
+            <p class="mb-1 small" *ngIf="entity.title">
+              <i class="bi bi-building-fill text-success me-2"></i><br />
+              <strong>{{ "TRACK.TITLE" | translate }}:</strong> {{ entity.title
+              }}<br />
+              <strong>{{ "TRACK.COMPOSER" | translate }}:</strong>
+              {{ entity.composer }}<br />
+              <strong>{{ "TRACK.MILLISECONDS" | translate }}:</strong>
+              {{ entity.milliseconds | date: "mm:ss" }}<br />
+              <!-- <strong>{{ 'TRACK.ALBUM' | translate }}:</strong> {{ entity.album?.title }}<br> -->
+              <strong>{{ "TRACK.BYTES" | translate }}:</strong> {{ entity.bytes
+              }}<br />
+              <strong>{{ "TRACK.UNIT_PRICE" | translate }}:</strong>
+              {{ entity.unitPrice | currency }}
+            </p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="btn-group btn-group-sm" role="group">
+            <button
+              *ngIf="canEdit"
+              class="btn btn-outline-primary"
+              (click)="editCommand(entity)"
+              [title]="'UPDATE' | translate"
+            >
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button
+              *ngIf="canDelete"
+              class="btn btn-outline-danger"
+              (click)="deleteCommand(entity)"
+              [title]="'DELETE' | translate"
+            >
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 
-
-    <!--End-->
-
+  <!--End-->
 </div>
