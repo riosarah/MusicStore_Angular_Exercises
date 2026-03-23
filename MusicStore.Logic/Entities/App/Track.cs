@@ -17,6 +17,8 @@ namespace MusicStore.Logic.Entities.App
         public int AlbumId { get; set; }
         [Required]
         public int GenreId { get; set; }
+        [Required]
+        public int ArtistId { get; set; }
         [MaxLength(512)]
         [Required]
         public string? Composer { get; set; }

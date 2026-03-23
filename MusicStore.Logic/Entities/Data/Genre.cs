@@ -14,7 +14,9 @@ namespace MusicStore.Logic.Entities.Data
         [MaxLength(256)]
         [Required]
         public string Name { get; set; } = string.Empty;
+
         #region NavigationalProperties
+
         public List<Album>? Albums { get; set; }=[];
         #endregion NavigationalProperties
 
