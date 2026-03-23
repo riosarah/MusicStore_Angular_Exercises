@@ -470,3 +470,25 @@ SETemplate.AngularApp/obj/Debug//package.g.props
 /MusicStore.AngularApp/src/app/enums/state.ts
 /MusicStore.AngularApp/src/app/enums/language-code.ts
 #MusicStoreEnd
+ 
+ #   N o d e   e n v i r o n m e n t  
+ n o d e _ m o d u l e s /  
+  
+ #   A I   /   C o p i l o t   C o n f i g u r a t i o n s  
+ . c o p i l o t - i n s t r u c t i o n s . m d  
+ . g i t h u b / c o p i l o t - i n s t r u c t i o n s . m d  
+ . c u r s o r r u l e s  
+ . c o p i l o t /  
+  
+ #   D a t a b a s e  
+ * . d b  
+ * . d b - s h m  
+ * . d b - w a l  
+ * . s q l i t e  
+ * . s q l i t e 3  
+  
+  
+ #   A n g u l a r   C a c h e  
+ . a n g u l a r /  
+  
+ 
