@@ -43,4 +43,19 @@ export class AlbumStatisticsComponent implements OnInit {
     });
     
   }
+  public convertMsToRealTime(ms: number): string {
+    var hours = Math.floor(ms / (1000 * 60 * 60));
+    var minutes = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((ms % (1000 * 60)) / 1000);
+    if (hours > 0) {
+      return hours + "h " + minutes + "m " + seconds + "s";
+    }
+    else if (minutes > 0) {
+      return minutes + "m " + seconds + "s";
+    }
+    else return seconds + "s";
+    
+  }
+
+  
 }

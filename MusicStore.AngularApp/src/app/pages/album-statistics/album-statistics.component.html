@@ -25,11 +25,13 @@ placeholder="Album Statistik filtern..."
         <div class="card-body">
             <p class="mb-2"><strong>{{'ARTIST.NAME'|translate}} : </strong>{{entity.artistName}}</p>
             <p class="mb-2"><strong>{{'TOTAL_PRIZE'|translate}} : </strong>{{entity.totalPrize}}</p>
-            <p class="mb-2"><strong>{{'TOTAL_TIME'|translate}} : </strong>{{entity.totalTimeInMs}}</p>
+            <p class="mb-2"><strong>{{'TOTAL_TIME'|translate}} : </strong>{{convertMsToRealTime(entity.totalTimeInMs)}}</p>
             <p class="mb-0"><strong>{{'TOTAL_TRACKS'|translate}} : </strong>{{entity.totalTracks}}</p>
 
         </div>
 </div>
         
     </div>
+
+    
 </div>
