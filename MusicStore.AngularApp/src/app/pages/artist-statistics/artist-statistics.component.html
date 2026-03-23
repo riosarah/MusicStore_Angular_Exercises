@@ -1,39 +1,59 @@
 <div class="genre_container">
-    <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-secondary text-white shadow-sm rounded">
-        <h3 class="mb-0 flex-grow-1">{{ 'ARTIST-STATISTICS.TITLE' | translate }}</h3>
-        <a
-            routerLink="/dashboard"
-            class="btn btn-outline-light"
-            title="{{ 'BACK' | translate }}"
-            data-bs-toggle="tooltip"
-            data-bs-placement="top">
-            <i class="bi bi-arrow-left-circle"></i>
-        </a>
-    </div>
+  <div
+    class="d-flex justify-content-between align-items-center mb-4 p-3 bg-secondary text-white shadow-sm rounded"
+  >
+    <h3 class="mb-0 flex-grow-1">
+      {{ "ARTIST-STATISTICS.TITLE" | translate }}
+    </h3>
+    <a
+      routerLink="/dashboard"
+      class="btn btn-outline-light"
+      title="{{ 'BACK' | translate }}"
+      data-bs-toggle="tooltip"
+      data-bs-placement="top"
+    >
+      <i class="bi bi-arrow-left-circle"></i>
+    </a>
+  </div>
 
-    
- <input type="text" class="form-control mb-3" placeholder="Künstler suchen" [value]="filter"
-            (input)="filter = $any($event.target).value" />
-        
+  <input
+    type="text"
+    class="form-control mb-3"
+    placeholder="Künstler suchen"
+    [value]="filter"
+    (input)="filter = $any($event.target).value"
+  />
 
-  
-
-
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" *ngIf="dataItems.length > 0">
-       
-        <div class="col" *ngFor="let entity of filteredItems">
-            <div class="card h-80 shadow-sm hover-card">
-                <div class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center">
-                    <strong>{{ entity.artistName }}</strong>
-                </div>
-
-                <div class="card-body">
-                    <p class="mb-2"><strong>Albums:</strong> {{ entity.albumCount }}</p>
-                    <p class="mb-2"><strong>Tracks:</strong> {{ entity.trackCount }}</p>
-                    <p class="mb-2"><strong>Dauer:</strong> {{ convertMsToRealTime(entity.totalTimeInMs) }}</p>
-                    <p class="mb-0"><strong>Preis gesamt:</strong> {{ entity.totalPrice | number:'1.2-2' }}</p>
-                </div>
-            </div>
+  <div
+    class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"
+    *ngIf="dataItems.length > 0"
+  >
+    <div class="col" *ngFor="let entity of filteredItems">
+      <div class="card h-80 shadow-sm hover-card">
+        <div
+          class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center"
+        >
+          <strong>{{ entity.artistName }}</strong>
         </div>
+
+        <div class="card-body">
+          
+          <p class="mb-2"><strong>Albums:</strong> {{ entity.albumCount }}</p>
+          <p class="mb-2"><strong>Tracks:</strong> {{ entity.trackCount }}</p>
+          <p class="mb-2">
+            <strong>{{ "AVERAGE_TRACKS" | translate }}: </strong
+            >{{ convertMsToRealTime(entity.totalTimeInMs / entity.trackCount) }}
+          </p>
+          <p class="mb-2">
+            <strong>Dauer:</strong>
+            {{ convertMsToRealTime(entity.totalTimeInMs) }}
+          </p>
+          <p class="mb-0">
+            <strong>Preis gesamt:</strong>
+            {{ entity.totalPrice | number: "1.2-2" }}
+          </p>
+        </div>
+      </div>
     </div>
+  </div>
 </div>

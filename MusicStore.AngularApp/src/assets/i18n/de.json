@@ -219,5 +219,6 @@
    },
    "TOTAL_PRIZE":"Gesamtpreis",
    "TOTAL_TIME":"Gesamtzeit",
-   "TOTAL_TRACKS":"Anzahl Tracks"
+   "TOTAL_TRACKS":"Anzahl Tracks",
+   "AVERAGE_TRACKS" : "Durchschnittliche Zeit pro Track"
 }
